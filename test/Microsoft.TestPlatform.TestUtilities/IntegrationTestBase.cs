@@ -603,7 +603,8 @@ public class IntegrationTestBase
                 {
                     // The MSTest 4 adapter needs System.Memory 4.0.5.0 on .NET Framework. This branch's testhost ships an older
                     // System.Memory, and the adapter package folder has none, so point at a test asset output folder, which has both.
-                    return Path.GetDirectoryName(_testEnvironment.GetTestAsset("SimpleTestProject.dll"))!;
+                    // Always net462: the asset is not built for the other .NET Framework targets (e.g. net472 rows).
+                    return Path.GetDirectoryName(_testEnvironment.GetTestAsset("SimpleTestProject.dll", "net462"))!;
                 }
 
                 adapterRelativePath = string.Format(CultureInfo.InvariantCulture, _msTestAdapterRelativePath, version, "net9.0");
