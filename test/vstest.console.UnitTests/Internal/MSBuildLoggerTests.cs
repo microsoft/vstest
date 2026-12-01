@@ -1,6 +1,7 @@
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
+using System;
 using System.Collections.Generic;
 
 using Microsoft.VisualStudio.TestPlatform.CommandLine.Internal;
@@ -40,11 +41,14 @@ public class MSBuildLoggerTests
     [DataRow("normal", true)]
     [DataRow("detailed", true)]
     [DataRow(null, true)]
+    [DataRow("diagnostic", true)]
     public void InformationalMessageIsForwardedOnlyAtNormalVerbosityOrHigher(string? verbosity, bool expectedForwarded)
     {
         RaiseMessages(verbosity, new TestRunMessageEventArgs(TestMessageLevel.Informational, "Informational123"));
 
-        Assert.AreEqual(expectedForwarded, _output.Contains(MSBuildLogger.FormatMessage("output-info", "Informational123")));
+        Assert.AreSequenceEqual(
+            expectedForwarded ? [MSBuildLogger.FormatMessage("output-info", "Informational123")] : Array.Empty<string>(),
+            _output);
     }
 
     [TestMethod]
