@@ -21,7 +21,7 @@ imported through the `imports:` frontmatter field.
 
 ```bash
 # Install the gh-aw CLI extension (once per machine)
-gh extension install github/gh-aw --pin v1.2.2
+gh extension install github/gh-aw --pin v1.3.1
 
 # Compile a single workflow after editing its .md source. Strict mode is the
 # default — keep it that way. NEVER set `strict: false` in frontmatter.
@@ -38,10 +38,13 @@ gh aw logs <workflow-id>
 gh aw audit <run-id>
 ```
 
-Use gh-aw v1.2.2 to match the compiler recorded in the generated workflows.
+Use gh-aw v1.3.1 to match the compiler recorded in the generated workflows.
 When updating gh-aw actions, use the matching compiler, update
 `.github/aw/actions-lock.json`, and recompile all workflows so the generated
 steps and manifests keep the same action versions.
+Compiler-generated steps such as `actions/create-github-app-token` use the pin
+built into that gh-aw version, so a Dependabot bump of them is reverted on
+recompile until gh-aw ships the newer pin.
 
 For deeper guidance — creating, updating, debugging, upgrading, or wrapping MCP servers —
 see the dispatcher [`.github/agents/agentic-workflows.agent.md`](../agents/agentic-workflows.agent.md).
