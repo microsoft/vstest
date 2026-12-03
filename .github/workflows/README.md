@@ -143,7 +143,7 @@ Set it up once (requires org admin to create/install the App):
    | Safe-output use | Workflows |
    | --- | --- |
    | PR comments and reviews | `build-failure-analysis`, `build-failure-analysis-command`, `pr-expert-reviewer` |
-   | Issues, pull requests, comments, labels, or branch updates | `code-simplifier`, `daily-file-diet`, `efficiency-improver`, `http-link-checker`, `issue-repro-triage`, `markdown-linter`, `md-link-checker`, `msbuild-quality-review`, `pr-iteration`, `repository-quality-improver` |
+   | Issues, pull requests, comments, labels, or branch updates | `code-simplifier`, `daily-file-diet`, `efficiency-improver`, `http-link-checker`, `markdown-linter`, `md-link-checker`, `msbuild-quality-review`, `pr-iteration`, `repository-quality-improver` |
    | Code-scanning alerts | `malicious-code-scan` |
 
 4. Outputs that create a pull request or push to its branch set
@@ -205,7 +205,6 @@ App above).
 
 | Workflow | Trigger | Description |
 | --- | --- | --- |
-| [`issue-repro-triage.md`](./issue-repro-triage.md) | Every 12h + manual + issues | Reproduces reported issues and opens auto-fix PRs. |
 | [`pr-iteration.md`](./pr-iteration.md) | Same-repository PR review submitted + issue comment + daily + manual | Addresses PR review feedback and pushes fixes to the PR branch. Fork review events are skipped because GitHub does not grant them the required Copilot permission. |
 
 #### Continuous quality improvers (scheduled)
