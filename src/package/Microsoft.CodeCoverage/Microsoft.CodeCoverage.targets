@@ -26,12 +26,12 @@
       <_MsCoverageSatelliteResourceLanguages Include="$(SatelliteResourceLanguages)" />
     </ItemGroup>
 
-    <PropertyGroup Condition="'$(SatelliteResourceLanguages)' != ''">
+    <PropertyGroup Condition="'@(_MsCoverageSatelliteResourceLanguages)' != ''">
       <_MsCoverageSatelliteResourceLanguagesWithDelimiters>;@(_MsCoverageSatelliteResourceLanguages);</_MsCoverageSatelliteResourceLanguagesWithDelimiters>
       <_MsCoverageSatelliteResourceLanguagesWithDelimiters>$([System.String]::Copy('$(_MsCoverageSatelliteResourceLanguagesWithDelimiters)').ToLowerInvariant())</_MsCoverageSatelliteResourceLanguagesWithDelimiters>
     </PropertyGroup>
 
-    <ItemGroup Condition="'$(SatelliteResourceLanguages)' != ''">
+    <ItemGroup Condition="'@(_MsCoverageSatelliteResourceLanguages)' != ''">
       <_MsCoverageSatelliteArtifacts Include="@(TraceDataCollectorArtifacts)"
                                      Condition="'%(TraceDataCollectorArtifacts.RecursiveDir)' != '' and $([System.String]::Copy('%(TraceDataCollectorArtifacts.Filename)%(TraceDataCollectorArtifacts.Extension)').ToLowerInvariant().EndsWith('.resources.dll'))">
         <_Culture>$([System.String]::Copy('%(TraceDataCollectorArtifacts.RecursiveDir)').TrimEnd('\').TrimEnd('/'))</_Culture>

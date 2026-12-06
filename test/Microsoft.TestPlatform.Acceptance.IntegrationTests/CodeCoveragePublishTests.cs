@@ -135,6 +135,8 @@ public sealed class CodeCoveragePublishTests : AcceptanceTestBase
     [TestMethod]
     [DataRow(null, "cs;de;fr;pt-BR;zh-Hans")]
     [DataRow("", "cs;de;fr;pt-BR;zh-Hans")]
+    [DataRow("   ", "cs;de;fr;pt-BR;zh-Hans")]
+    [DataRow(" ; ", "cs;de;fr;pt-BR;zh-Hans")]
     [DataRow("en-US", "")]
     [DataRow("en-US;fr;de", "de;fr")]
     [DataRow("en-US; PT-br ; ZH-HANS ", "pt-BR;zh-Hans")]
@@ -162,6 +164,8 @@ public sealed class CodeCoveragePublishTests : AcceptanceTestBase
         File.WriteAllText(Path.Combine(packageDirectory, "x64", "instrumentation.dll"), "native");
         Directory.CreateDirectory(Path.Combine(packageDirectory, "CodeCoverage", "amd64"));
         File.WriteAllText(Path.Combine(packageDirectory, "CodeCoverage", "amd64", "CodeCoverage.exe"), "tool");
+        Directory.CreateDirectory(Path.Combine(packageDirectory, "CodeCoverage", "fr"));
+        File.WriteAllText(Path.Combine(packageDirectory, "CodeCoverage", "fr", "Microsoft.CodeCoverage.Core.resources.dll"), "fr");
 
         foreach (var culture in allCultures)
         {
@@ -198,6 +202,9 @@ public sealed class CodeCoveragePublishTests : AcceptanceTestBase
         Assert.IsTrue(File.Exists(Path.Combine(coverageRoot, "Microsoft.VisualStudio.TraceDataCollector.dll")));
         Assert.IsTrue(File.Exists(Path.Combine(coverageRoot, "x64", "instrumentation.dll")));
         Assert.IsTrue(File.Exists(Path.Combine(coverageRoot, "CodeCoverage", "amd64", "CodeCoverage.exe")));
+        Assert.AreEqual(
+            expectedCultures.Contains("fr"),
+            File.Exists(Path.Combine(coverageRoot, "CodeCoverage", "fr", "Microsoft.CodeCoverage.Core.resources.dll")));
 
         foreach (var culture in allCultures)
         {
