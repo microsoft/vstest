@@ -36,7 +36,7 @@
                                      Condition="'%(TraceDataCollectorArtifacts.RecursiveDir)' != '' and $([System.String]::Copy('%(TraceDataCollectorArtifacts.Filename)%(TraceDataCollectorArtifacts.Extension)').ToLowerInvariant().EndsWith('.resources.dll'))">
         <_Culture>$([System.String]::Copy('%(TraceDataCollectorArtifacts.RecursiveDir)').TrimEnd('\').TrimEnd('/'))</_Culture>
       </_MsCoverageSatelliteArtifacts>
-      <_MsCoverageSatelliteArtifacts Update="@(_MsCoverageSatelliteArtifacts)">
+      <_MsCoverageSatelliteArtifacts>
         <_Culture>$([System.IO.Path]::GetFileName('%(_MsCoverageSatelliteArtifacts._Culture)').ToLowerInvariant())</_Culture>
       </_MsCoverageSatelliteArtifacts>
       <_MsCoverageSatelliteArtifactsToRemove Include="@(_MsCoverageSatelliteArtifacts)"
