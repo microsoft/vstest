@@ -14,7 +14,13 @@ $globalJson = Get-Content $RepoRoot/global.json | ConvertFrom-Json
 $sdkArchitectures = @("x86")
 
 foreach ($sdkArchitecture in $sdkArchitectures) { 
-    $version = $globalJson.sdk.version
+    # Preview SDKs may not publish x86 builds, while integration tests still need an x86 runtime.
+    $version = if ($sdkArchitecture -eq "x86" -and $globalJson.test.x86DotnetSdkVersion) {
+        $globalJson.test.x86DotnetSdkVersion
+    }
+    else {
+        $globalJson.sdk.version
+    }
     $dotnetRoot = "$DotnetInstallDir/dotnet-sdk-$sdkArchitecture"
 
     InstallDotNetSdk -dotnetRoot $dotnetRoot -version $version -architecture $sdkArchitecture -noPath
