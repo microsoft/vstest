@@ -88,7 +88,8 @@ New-Item -ItemType Directory -Path $staging | Out-Null
 try {
     & $dotnet @arguments --affected-tests --report-trx --results-directory $staging
     $testExitCode = $LASTEXITCODE
-    if ($testExitCode -notin 0, 2, 3, 8, 13, 130) {
+    # A testhost crash (7) is a test failure, not a reason to retry the module.
+    if ($testExitCode -notin 0, 2, 3, 7, 8, 13, 130) {
         Write-FullRunWarning "Affected-test selection failed (exit $testExitCode)."
         exit 0
     }

@@ -117,7 +117,7 @@ The pilot is enabled by default. Same-repository PRs targeting `main` can use th
 
 To turn off the pilot, set the Azure DevOps pipeline variable `VSTestEnableAffectedTests` to `false`. PRs then run the full suite and push-triggered `main` builds skip the build stage. To disable the pilot for a single queued run, set `disableAffectedTests` to `true`.
 
-The SDK runs the full module when no compatible map is available. If Git setup or selection infrastructure fails, the pipeline leaves that module in the ordinary unit-test run and discards any partial results. Failed, aborted, zero-test, maximum-failure, and cancelled test outcomes are not retried. A confirmed-empty selection is successful.
+The SDK runs the full module when no compatible map is available. If Git setup or selection infrastructure fails, the pipeline leaves that module in the ordinary unit-test run and discards any partial results. Failed, aborted, zero-test, maximum-failure, and cancelled test outcomes are not retried. A testhost crash also fails the run without retrying the module. A confirmed-empty selection is successful.
 
 Before widening the pilot, confirm that a trusted `main` run publishes a map, a same-repository PR consumes it and publishes TRX results, and a forced fallback runs the full module without duplicate results.
 
