@@ -1,25 +1,53 @@
 {
   "sdk": {
-    "version": "12.0.100-alpha.1.26555.106",
+    "version": "12.0.100-alpha.1.26570.125",
     "paths": [
       ".dotnet",
       "$host$"
     ],
     "errorMessage": "The .NET SDK could not be found, please run ./build.cmd on Windows or ./build.sh on Linux and macOS.",
     "rollForward": "minor",
-    "allowPrerelease": false,
+    "allowPrerelease": true,
     "architecture": "x64"
   },
   "tools": {
     "vs": {
       "version": "17.8.0"
     },
-    "dotnet": "12.0.100-alpha.1.26555.106"
+    "dotnet": "12.0.100-alpha.1.26570.125"
   },
   "msbuild-sdks": {
     "Microsoft.DotNet.Arcade.Sdk": "12.0.0-beta.26577.1"
   },
   "test": {
-    "runner": "Microsoft.Testing.Platform"
+    "runner": "Microsoft.Testing.Platform",
+    "affectedTests": {
+      "changes": {
+        "ignore": ["docs/**", "**/*.md"],
+        "forceAllTests": [
+          "global.json",
+          "**/Directory.Build.*",
+          "**/Directory.Packages.props",
+          "**/*.csproj",
+          "**/*.props",
+          "**/*.targets",
+          "**/*.slnx",
+          "NuGet.config",
+          "*.cmd",
+          "*.sh",
+          "eng/**",
+          "azure-pipelines*.yml",
+          ".github/workflows/**",
+          "test/TestAssets/**",
+          "test/Microsoft.TestPlatform.AdapterUtilities.UnitTests/**"
+        ]
+      },
+      "storage": {
+        "type": "azureDevOpsArtifact",
+        "project": "public",
+        "buildDefinitionId": 217,
+        "artifactName": "VSTest_AffectedTestsMaps"
+      }
+    }
   }
 }
