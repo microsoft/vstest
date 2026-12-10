@@ -353,8 +353,7 @@ public class HtmlLogger : ITestLoggerWithParameters
         string fullFilePath;
         for (short i = 0; i < short.MaxValue; i++)
         {
-            // fileName has no extension; Path.GetFileNameWithoutExtension would strip the fractional seconds of the timestamp.
-            var fileNameWithIter = i == 0 ? fileName : fileName + $"[{i}]";
+            var fileNameWithIter = i == 0 ? fileName : Path.GetFileNameWithoutExtension(fileName) + $"[{i}]";
             fullFilePath = Path.Combine(TestResultsDirPath!, $"TestResult_{fileNameWithIter}.{fileExtension}");
             try
             {

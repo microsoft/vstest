@@ -597,9 +597,9 @@ public class HtmlLoggerTests
         var fileName = Path.GetFileNameWithoutExtension(_htmlLogger.XmlFilePath);
 
         // The filename should contain a fractional-seconds timestamp: yyyyMMdd_HHmmss.fffffff
-        // e.g., TestResult_user_MACHINE_20260324_065512.1234567, or with a [n] suffix when the name was already taken
+        // e.g., TestResult_user_MACHINE_20260324_065512.1234567
         Assert.MatchesRegex(
-            @"\d{8}_\d{6}\.\d{7}(\[\d+\])?$",
+            @"\d{8}_\d{6}\.\d{7}$",
             fileName,
             $"Filename should end with yyyyMMdd_HHmmss.fffffff pattern: {fileName}");
     }
