@@ -23,7 +23,10 @@
     "runner": "Microsoft.Testing.Platform",
     "affectedTests": {
       "changes": {
-        "ignore": ["docs/**", "**/*.md"],
+        "ignore": [
+          "docs/**",
+          "**/*.md"
+        ],
         "forceAllTests": [
           "global.json",
           "**/Directory.Build.*",
