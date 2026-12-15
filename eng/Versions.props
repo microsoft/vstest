@@ -74,13 +74,6 @@
     <SystemReflectionMetadataVersion>8.0.0</SystemReflectionMetadataVersion>
     <TestPlatformExternalsVersion>18.2.0-preview-1-11429-120</TestPlatformExternalsVersion>
     <MicrosoftInternalTestPlatformExtensions>18.14.0-preview-1-12403-025</MicrosoftInternalTestPlatformExtensions>
-    <!--
-      Take Microsoft.Internal.Dia from a VS release branch, so that symbols for msdia140.dll are archived
-      and symcheck passes on insertion into VS. Since 18.12, VS ships from rel/stable and rel/insiders instead
-      of rel/d* branches, so this version comes from rel/stable (VS build rel.stable-12508.202, msdia140.dll 14.52.37032).
-      Most earlier packages, including the stable-numbered 18.0 and 18.3 ones, lack required DIA fixes,
-      so do not go below msdia140.dll 14.52.37032.
-    -->
     <TestPlatformMSDiaVersion>18.13.0-preview-3-12508-202</TestPlatformMSDiaVersion>
     <SystemDiagnosticsDiagnosticSourceVersion>8.0.1</SystemDiagnosticsDiagnosticSourceVersion>
     <SystemSecurityPrincipalWindowsVersion>5.0.0</SystemSecurityPrincipalWindowsVersion>
