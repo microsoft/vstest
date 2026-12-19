@@ -1,15 +1,26 @@
 # Efficiency Improver — vstest Repo Memory
-_Last updated: 2026-10-17_
+_Last updated: 2026-12-19_
 
 ## Build / Test Commands
-Historical validation below predates the current .NET 12 SDK pin; revalidate TFMs and commands before use.
-- Bootstrap + full build: `./build.sh` (downloads pinned .NET 11 SDK to `.dotnet/`)
-- Build specific project: `.dotnet/dotnet build <csproj> -c Release`
-- Run specific test project: `.dotnet/dotnet run --project test/<proj>/<proj>.csproj -c Release --no-build -f net11.0 -- --filter "TestName"`
-- CI-equivalent build: `./build.sh -c Release`
-- Test TFMs: `net11.0` and `net481` (per project)
-- SDK note: `global.json` pins .NET 11.0.100-preview.5; SDK not pre-installed in agent — `./build.sh` bootstraps it
-- Note: `test.sh -p <pattern>` runs ALL tests, not just matching ones; use `dotnet run` on specific project instead
+Validated 2026-12-19 at checkout `7854928`:
+- `global.json` pins SDK `12.0.100-alpha.1.26609.104` and Arcade `12.0.0-beta.26612.1`. Bootstrap succeeded through the install script's public fallback; no roll-forward overrides used.
+- First build failed because the default XDG runtime directory was missing. Creating a private directory under `/tmp/gh-aw/agent/` and explicitly setting `XDG_RUNTIME_DIR` allowed the normal toolchain to run without touching host directories. Recreate a task-owned directory in future runs; this run's temporary directories were removed. All successful commands below used that setting.
+- Release build PASSED: `./build.sh -c Release --projects /home/runner/work/vstest/vstest/test/vstest.console.UnitTests/vstest.console.UnitTests.csproj`. **Use an absolute path:** the relative selector was resolved from Arcade's toolset directory and failed with MSB3202. Seven existing trimming warnings; zero errors. Full solution build not attempted.
+- Filtered tests PASSED, 25/25: `DOTNET_ROOT=/home/runner/work/vstest/vstest/.dotnet .dotnet/dotnet run --project test/vstest.console.UnitTests/vstest.console.UnitTests.csproj -c Release --no-build -f net12.0 -- --filter 'FullyQualifiedName~RunSpecificTestsArgumentProcessorTests'`.
+- Unix wrapper PASSED, 25/25: `./test.sh -c Release --projects /home/runner/work/vstest/vstest/test/vstest.console.UnitTests/vstest.console.UnitTests.csproj --property:'TestRunnerAdditionalArguments=--filter "FullyQualifiedName~RunSpecificTestsArgumentProcessorTests"'`. Corrects the old claim that project selection always runs all tests; `--projects` works with absolute paths.
+- Existing performance suite PASSED, 16/16: `DOTNET_ROOT=/home/runner/work/vstest/vstest/.dotnet .dotnet/dotnet run --project test/Microsoft.TestPlatform.CommunicationUtilities.UnitTests/Microsoft.TestPlatform.CommunicationUtilities.UnitTests.csproj -c Release -f net12.0 -- --filter 'FullyQualifiedName~SerializationPerformanceTests'`. Validates execution, not an efficiency improvement.
+- Targeted whitespace check PASSED: `.dotnet/dotnet format whitespace src/vstest.console/vstest.console.csproj --no-restore --verify-no-changes --include src/vstest.console/Processors/RunSpecificTestsArgumentProcessor.cs --verbosity quiet`. Built-in formatter available; build analyzers enabled by Directory.Build.props and eng/Analyzers.props. No whole-repo formatting claim.
+- Current unit-test TFMs: `$(NetCurrent)` (net12.0 in this build) and net481; production runner: net10.0/net48. Prior .NET 11 command entries were stale. CI still uses Release per azure-pipelines.yml.
+
+## Latest Run: 2026-12-19 16:39 UTC
+- Run `50512050119`: Tasks 1 + 2 + attempted 7. Revalidated commands above. No repository files changed; no PR created; no open efficiency-improver PRs returned. #16562 remains open with one comment and unchanged 2026-10-13 update time; no redundant comment added.
+- New baseline measures the **actual built net10.0 production executor**, not a rewritten loop. Temporary net10.0 console harness built with pinned SDK 12; executed with `/usr/share/dotnet/dotnet` on .NET 10.0.16. Reflection binds `Initialize` and private discovery callback to typed delegates outside timing; constructor receives an unused DispatchProxy request manager. Tests, arguments, event args and executor are precreated. Each batch clears selected tests, initializes filters (real tokenization + HashSet construction), then invokes the production callback. Expected selected/undiscovered counts checked outside timing.
+- Two warmed processes: 2-second mixed-match warmup, 100 warmup batches per case, calibration doubling iterations up to 65536 until >=30ms; seven samples per case, per-batch median wall time and thread-allocated bytes. ASCII test names `Example.Suite.Case_{i:D6}`, nonmatching filters `NotPresent_{i:D6}`, or replace first/last criterion with `Case`. Sizes: 1/1000 tests x 1/10/100/1000 criteria. Results in `filter-baseline-2026-12-19.csv`.
+- At 1 test/1 criterion: no-match 0.000283ms and 904B in both repeats; matching ~0.000214ms and 712B. At 1000 tests/1 criterion: no-match 0.015188/0.014949ms, 40864B. At 1000/1000: no-match 5.223550/6.084525ms, 126800B; last-match 5.358962/5.320400ms, 126776B; first-match 0.095995/0.084319ms, 126776B. Matching position matters substantially.
+- **Limitations:** baseline only; no before/after improvement or direct energy reading. Warm in-process setup + callback excludes process startup, JIT/loading, discovery IPC, test execution and warning formatting. Reusing executor amortizes constructor and selected-list capacity; shared-runner timing is noisy, notably the large no-match case. Do not compare with last week's scan-only loop as an improvement. The product-complexity candidate remains HIGH investigation, not implementation-ready: preserve ordinal-ignore-case substring matching and earliest-criterion warning accounting. No safe alternative demonstrated; no energy-reduction claim.
+- Task 7 **blocked**: the authorized monthly-issue search reported one matching issue (#16549) but removed content under integrity policy. Cannot read current body/comments, check maintainer checkboxes, detect all duplicates, or safely perform month rollover. Did not retry the denied resource through another read path, close the old issue, create a duplicate, or overwrite an unseen body. Terminal report records this incomplete mandatory task.
+- Local memory files updated, but `push_repo_memory` validation failed: unable to inspect staged Git blobs while computing patch size. No Git-storage/infrastructure internals inspected; downstream persistence is unconfirmed. Task-owned benchmark/runtime directories removed; repository checkout remains clean.
+- Rotation: Task 1 last validated 2026-12-19; Task 2 last run 2026-12-19. Next prioritize Task 6/#16562 or Task 5/new human performance feedback, rather than repeating this baseline. Await permitted monthly-issue data; do not bypass the read policy. No maintainer-checked items observable this run. Historical entries below retain their original dates and may be stale.
 
 ## PR Status
 
