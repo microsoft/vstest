@@ -104,7 +104,7 @@ jobs:
       discussions: write # Create or update discussions and comments.
     steps:
       - name: Setup Scripts
-        uses: github/gh-aw-actions/setup@77d9990c6365a3aec005be071518ac236abafce5 # v1.4.8
+        uses: github/gh-aw-actions/setup@531b4eb8e45ae9920914b4b86d0660205f965ea3 # v1.4.14
         with:
           destination: ${{ runner.temp }}/gh-aw/actions
 
@@ -127,7 +127,7 @@ jobs:
       issues: write # Create or update issues and comments.
     steps:
       - name: Setup Scripts
-        uses: github/gh-aw-actions/setup@77d9990c6365a3aec005be071518ac236abafce5 # v1.4.8
+        uses: github/gh-aw-actions/setup@531b4eb8e45ae9920914b4b86d0660205f965ea3 # v1.4.14
         with:
           destination: ${{ runner.temp }}/gh-aw/actions
 
@@ -150,7 +150,7 @@ jobs:
       pull-requests: write # Create or update pull requests and review comments.
     steps:
       - name: Setup Scripts
-        uses: github/gh-aw-actions/setup@77d9990c6365a3aec005be071518ac236abafce5 # v1.4.8
+        uses: github/gh-aw-actions/setup@531b4eb8e45ae9920914b4b86d0660205f965ea3 # v1.4.14
         with:
           destination: ${{ runner.temp }}/gh-aw/actions
 
@@ -174,7 +174,7 @@ jobs:
       actions: write # Create or update workflow runs and artifacts.
     steps:
       - name: Setup Scripts
-        uses: github/gh-aw-actions/setup@77d9990c6365a3aec005be071518ac236abafce5 # v1.4.8
+        uses: github/gh-aw-actions/setup@531b4eb8e45ae9920914b4b86d0660205f965ea3 # v1.4.14
         with:
           destination: ${{ runner.temp }}/gh-aw/actions
 
@@ -207,7 +207,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup Scripts
-        uses: github/gh-aw-actions/setup@77d9990c6365a3aec005be071518ac236abafce5 # v1.4.8
+        uses: github/gh-aw-actions/setup@531b4eb8e45ae9920914b4b86d0660205f965ea3 # v1.4.14
         with:
           destination: ${{ runner.temp }}/gh-aw/actions
 
@@ -224,7 +224,7 @@ jobs:
             await main();
 
       - name: Install gh-aw
-        uses: github/gh-aw-actions/setup-cli@77d9990c6365a3aec005be071518ac236abafce5 # v1.4.8
+        uses: github/gh-aw-actions/setup-cli@531b4eb8e45ae9920914b4b86d0660205f965ea3 # v1.4.14
         with:
           version: v1.4.8
 
@@ -260,7 +260,7 @@ jobs:
       pull-requests: write # Create or update pull requests and review comments.
     steps:
       - name: Setup Scripts
-        uses: github/gh-aw-actions/setup@77d9990c6365a3aec005be071518ac236abafce5 # v1.4.8
+        uses: github/gh-aw-actions/setup@531b4eb8e45ae9920914b4b86d0660205f965ea3 # v1.4.14
         with:
           destination: ${{ runner.temp }}/gh-aw/actions
 
@@ -313,7 +313,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup Scripts
-        uses: github/gh-aw-actions/setup@77d9990c6365a3aec005be071518ac236abafce5 # v1.4.8
+        uses: github/gh-aw-actions/setup@531b4eb8e45ae9920914b4b86d0660205f965ea3 # v1.4.14
         with:
           destination: ${{ runner.temp }}/gh-aw/actions
 
@@ -367,7 +367,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup Scripts
-        uses: github/gh-aw-actions/setup@77d9990c6365a3aec005be071518ac236abafce5 # v1.4.8
+        uses: github/gh-aw-actions/setup@531b4eb8e45ae9920914b4b86d0660205f965ea3 # v1.4.14
         with:
           destination: ${{ runner.temp }}/gh-aw/actions
 
@@ -384,7 +384,7 @@ jobs:
             await main();
 
       - name: Install gh-aw
-        uses: github/gh-aw-actions/setup-cli@77d9990c6365a3aec005be071518ac236abafce5 # v1.4.8
+        uses: github/gh-aw-actions/setup-cli@531b4eb8e45ae9920914b4b86d0660205f965ea3 # v1.4.14
         with:
           version: v1.4.8
 
@@ -419,7 +419,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup Scripts
-        uses: github/gh-aw-actions/setup@77d9990c6365a3aec005be071518ac236abafce5 # v1.4.8
+        uses: github/gh-aw-actions/setup@531b4eb8e45ae9920914b4b86d0660205f965ea3 # v1.4.14
         with:
           destination: ${{ runner.temp }}/gh-aw/actions
 
@@ -436,7 +436,7 @@ jobs:
             await main();
 
       - name: Install gh-aw
-        uses: github/gh-aw-actions/setup-cli@77d9990c6365a3aec005be071518ac236abafce5 # v1.4.8
+        uses: github/gh-aw-actions/setup-cli@531b4eb8e45ae9920914b4b86d0660205f965ea3 # v1.4.14
         with:
           version: v1.4.8
 
@@ -528,7 +528,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup Scripts
-        uses: github/gh-aw-actions/setup@77d9990c6365a3aec005be071518ac236abafce5 # v1.4.8
+        uses: github/gh-aw-actions/setup@531b4eb8e45ae9920914b4b86d0660205f965ea3 # v1.4.14
         with:
           destination: ${{ runner.temp }}/gh-aw/actions
 
@@ -545,7 +545,7 @@ jobs:
             await main();
 
       - name: Install gh-aw
-        uses: github/gh-aw-actions/setup-cli@77d9990c6365a3aec005be071518ac236abafce5 # v1.4.8
+        uses: github/gh-aw-actions/setup-cli@531b4eb8e45ae9920914b4b86d0660205f965ea3 # v1.4.14
         with:
           version: v1.4.8
 
@@ -625,7 +625,7 @@ jobs:
       issues: write # Create or update issues and comments.
     steps:
       - name: Setup Scripts
-        uses: github/gh-aw-actions/setup@77d9990c6365a3aec005be071518ac236abafce5 # v1.4.8
+        uses: github/gh-aw-actions/setup@531b4eb8e45ae9920914b4b86d0660205f965ea3 # v1.4.14
         with:
           destination: ${{ runner.temp }}/gh-aw/actions
 
@@ -668,7 +668,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup Scripts
-        uses: github/gh-aw-actions/setup@77d9990c6365a3aec005be071518ac236abafce5 # v1.4.8
+        uses: github/gh-aw-actions/setup@531b4eb8e45ae9920914b4b86d0660205f965ea3 # v1.4.14
         with:
           destination: ${{ runner.temp }}/gh-aw/actions
 
@@ -685,7 +685,7 @@ jobs:
             await main();
 
       - name: Install gh-aw
-        uses: github/gh-aw-actions/setup-cli@77d9990c6365a3aec005be071518ac236abafce5 # v1.4.8
+        uses: github/gh-aw-actions/setup-cli@531b4eb8e45ae9920914b4b86d0660205f965ea3 # v1.4.14
         with:
           version: v1.4.8
 
