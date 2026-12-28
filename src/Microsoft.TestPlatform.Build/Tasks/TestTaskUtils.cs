@@ -38,7 +38,7 @@ internal static class TestTaskUtils
 
         var builder = new CommandLineBuilder();
         builder.AppendSwitch("exec");
-        if (task.VSTestConsolePath != null && !task.VSTestConsolePath.ItemSpec.IsNullOrEmpty())
+        if (task.VSTestConsolePath != null && !task.VSTestConsolePath.ItemSpec.IsNullOrWhiteSpace())
         {
             builder.AppendFileNameIfNotNull(task.VSTestConsolePath);
         }
@@ -48,7 +48,7 @@ internal static class TestTaskUtils
         }
 
         // TODO log arguments in task
-        if (!task.VSTestSetting.IsNullOrEmpty())
+        if (!task.VSTestSetting.IsNullOrWhiteSpace())
         {
             isRunSettingsEnabled = true;
             hasConsoleLoggerVerbosityInRunSettings =
@@ -67,7 +67,7 @@ internal static class TestTaskUtils
         builder.AppendSwitchIfNotNull("--framework:", task.VSTestFramework);
 
         // vstest.console only support x86 and x64 for argument platform
-        if (!task.VSTestPlatform.IsNullOrEmpty() && !task.VSTestPlatform.Contains("AnyCPU"))
+        if (!task.VSTestPlatform.IsNullOrWhiteSpace() && !task.VSTestPlatform.Contains("AnyCPU"))
         {
             builder.AppendSwitchIfNotNull("--platform:", task.VSTestPlatform);
         }
@@ -97,7 +97,7 @@ internal static class TestTaskUtils
 
         builder.AppendSwitchIfNotNull("--diag:", task.VSTestDiag);
 
-        if (task.TestFileFullPath == null || task.TestFileFullPath.ItemSpec.IsNullOrEmpty())
+        if (task.TestFileFullPath == null || task.TestFileFullPath.ItemSpec.IsNullOrWhiteSpace())
         {
             task.Log.LogError(Resources.Resources.TestFilePathCannotBeEmptyOrNull);
         }
@@ -155,7 +155,7 @@ internal static class TestTaskUtils
                         dumpArgs.Add($"CollectAlways={task.VSTestBlameCrashCollectAlways}");
                     }
 
-                    if (!task.VSTestBlameCrashDumpType.IsNullOrEmpty())
+                    if (!task.VSTestBlameCrashDumpType.IsNullOrWhiteSpace())
                     {
                         dumpArgs.Add($"DumpType={task.VSTestBlameCrashDumpType}");
                     }
@@ -165,12 +165,12 @@ internal static class TestTaskUtils
                 {
                     dumpArgs.Add("CollectHangDump");
 
-                    if (!task.VSTestBlameHangDumpType.IsNullOrEmpty())
+                    if (!task.VSTestBlameHangDumpType.IsNullOrWhiteSpace())
                     {
                         dumpArgs.Add($"HangDumpType={task.VSTestBlameHangDumpType}");
                     }
 
-                    if (!task.VSTestBlameHangTimeout.IsNullOrEmpty())
+                    if (!task.VSTestBlameHangTimeout.IsNullOrWhiteSpace())
                     {
                         dumpArgs.Add($"TestTimeout={task.VSTestBlameHangTimeout}");
                     }
@@ -218,7 +218,7 @@ internal static class TestTaskUtils
             //    2. Impact of adding adapter path always is minimal. (worst case: loads additional data collector assembly in datacollector process.)
             // This is required due to currently trace datacollector not ships with dotnet sdk, can be remove once we have
             // go code coverage x-plat.
-            if (task.VSTestTraceDataCollectorDirectoryPath != null && !task.VSTestTraceDataCollectorDirectoryPath.ItemSpec.IsNullOrEmpty())
+            if (task.VSTestTraceDataCollectorDirectoryPath != null && !task.VSTestTraceDataCollectorDirectoryPath.ItemSpec.IsNullOrWhiteSpace())
             {
                 builder.AppendSwitchIfNotNull("--testAdapterPath:", task.VSTestTraceDataCollectorDirectoryPath);
             }
