@@ -622,7 +622,7 @@ public class TestTaskUtilsTests
         Assert.DoesNotContain("--testAdapterPath:", commandline);
         Assert.Contains("--collect:", commandline);
         Assert.Contains("Code Coverage", commandline);
-        Assert.Contains("--Blame:CollectDump;CollectHangDump", commandline);
+        Assert.Contains("--Blame:\"CollectDump;CollectHangDump\"", commandline);
         Assert.DoesNotContain("DumpType=", commandline);
         Assert.DoesNotContain("HangDumpType=", commandline);
         Assert.DoesNotContain("TestTimeout=", commandline);
