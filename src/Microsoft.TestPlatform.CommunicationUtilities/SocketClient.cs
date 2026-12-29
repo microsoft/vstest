@@ -109,12 +109,14 @@ public class SocketClient : ICommunicationEndPoint
 
         EqtTrace.Verbose("Connected to server, and starting MessageLoopAsync");
 
-        // Start the message loop
-        Task.Run(() => tcpClient.MessageLoopAsync(
-                _channel,
-                StopOnError,
-                _cancellation.Token))
-            .ConfigureAwait(false);
+        // Start the message loop. It blocks its thread until the connection closes, so it gets its own thread.
+        // On a thread pool thread, it would leave testhost one thread short, and with few CPUs a test run
+        // can then stall until the pool adds another one.
+        _ = Task.Factory.StartNew(
+            () => tcpClient.MessageLoopAsync(_channel, StopOnError, _cancellation.Token),
+            CancellationToken.None,
+            TaskCreationOptions.LongRunning,
+            TaskScheduler.Default);
     }
 
     private void StopOnError(Exception? error)

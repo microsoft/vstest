@@ -158,6 +158,34 @@ public class SocketClientTests : SocketTestsBase, IDisposable
         channel.Verify(communicationChannel => communicationChannel.Dispose(), Times.Once);
     }
 
+    [TestMethod]
+    public void SocketClientShouldNotRunMessageLoopOnThreadPoolThread()
+    {
+        bool? isThreadPoolThread = null;
+        using ManualResetEventSlim waitEvent = new(false);
+        var channel = new Mock<ICommunicationChannel>();
+        channel.Setup(c => c.NotifyDataAvailable(It.IsAny<CancellationToken>())).Callback(() =>
+        {
+            isThreadPoolThread ??= Thread.CurrentThread.IsThreadPoolThread;
+            waitEvent.Set();
+        });
+        var socketClient = new TestSocketClient(_ => channel.Object);
+        // Without a handler the client does not start its message loop.
+        socketClient.Connected += (_, _) => { };
+        socketClient.Start(StartLocalServer());
+
+#pragma warning disable MSTEST0049 // Use 'TestContext.CancellationToken' - AcceptTcpClientAsync/Wait overloads unavailable on .NET Framework
+        var acceptClientTask = _tcpListener.AcceptTcpClientAsync();
+        Assert.IsTrue(acceptClientTask.Wait(Timeout, TestContext.CancellationToken));
+#pragma warning restore MSTEST0049
+        _tcpClient = acceptClientTask.Result;
+        WriteData(_tcpClient);
+
+        Assert.IsTrue(waitEvent.Wait(Timeout, TestContext.CancellationToken));
+        socketClient.Stop();
+        Assert.IsFalse(isThreadPoolThread);
+    }
+
     protected override ICommunicationChannel? SetupChannel(out ConnectedEventArgs? connectedEvent)
     {
         ICommunicationChannel? channel = null;
