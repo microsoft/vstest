@@ -76,7 +76,7 @@ public class VSTestTask : Task, ITestTask
             UseShellExecute = false,
         };
 
-        if (!VSTestFramework.IsNullOrEmpty())
+        if (!VSTestFramework.IsNullOrWhiteSpace())
         {
             Console.WriteLine(Resources.Resources.TestRunningSummary, TestFileFullPath, VSTestFramework);
         }

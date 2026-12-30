@@ -570,6 +570,64 @@ public class TestTaskUtilsTests
         Assert.Contains("--logger:Microsoft.TestPlatform.MSBuildLogger;Verbosity=normal", commandline);
     }
 
+    [TestMethod]
+    [DataRow(" ")]
+    [DataRow("   ")]
+    public void CreateArgumentShouldLogErrorWhenTestFileFullPathIsWhitespace(string whitespace)
+    {
+        var engine = new RecordingBuildEngine();
+        ITestTask task = new VSTestTask
+        {
+            BuildEngine = engine,
+            TestFileFullPath = new TaskItem(whitespace),
+            VSTestFramework = ".NETCoreapp,Version2.0",
+        };
+
+        var commandline = TestTaskUtils.CreateCommandLineArguments(task);
+
+        Assert.HasCount(1, engine.Errors);
+        Assert.AreEqual("Test file path cannot be empty or null.", engine.Errors[0].Message);
+        Assert.Contains("vstest.console.dll", commandline);
+    }
+
+    [TestMethod]
+    [DataRow(" ")]
+    [DataRow("   ")]
+    public void CreateArgumentShouldIgnoreWhitespaceOnlyProperties(string whitespace)
+    {
+        ITestTask task = new VSTestTask
+        {
+            BuildEngine = new FakeBuildEngine(),
+            TestFileFullPath = new TaskItem(@"C:\path\to\test-assembly.dll"),
+            VSTestFramework = ".NETCoreapp,Version2.0",
+            VSTestConsolePath = new TaskItem(whitespace),
+            VSTestSetting = whitespace,
+            VSTestPlatform = whitespace,
+            VSTestBlame = true,
+            VSTestBlameCrash = true,
+            VSTestBlameCrashDumpType = whitespace,
+            VSTestBlameHang = true,
+            VSTestBlameHangDumpType = whitespace,
+            VSTestBlameHangTimeout = whitespace,
+            VSTestCollect = ["Code Coverage"],
+            VSTestTraceDataCollectorDirectoryPath = new TaskItem(whitespace),
+            VSTestVerbosity = "normal",
+        };
+
+        var commandline = TestTaskUtils.CreateCommandLineArguments(task);
+
+        Assert.Contains("vstest.console.dll", commandline);
+        Assert.DoesNotContain("--settings:", commandline);
+        Assert.DoesNotContain("--platform:", commandline);
+        Assert.DoesNotContain("--testAdapterPath:", commandline);
+        Assert.Contains("--collect:", commandline);
+        Assert.Contains("Code Coverage", commandline);
+        Assert.Contains("--Blame:\"CollectDump;CollectHangDump\"", commandline);
+        Assert.DoesNotContain("DumpType=", commandline);
+        Assert.DoesNotContain("HangDumpType=", commandline);
+        Assert.DoesNotContain("TestTimeout=", commandline);
+    }
+
     private static string CreateRunSettings(string contents)
     {
         var path = Path.Combine(Path.GetTempPath(), $"{Guid.NewGuid()}.runsettings");
