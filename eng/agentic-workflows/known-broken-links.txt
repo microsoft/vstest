@@ -3,7 +3,6 @@ http://microsoft.com/schemas/VisualStudio/TeamTest/2010
 http://www.w3.org/2001/XMLSchema-instance\
 http://www.w3.org/2001/XMLSchema\
 https://dev.azure.com/dnceng/public/_build/latest?definitionId=935&branchName=main
-https://docs.nunit.org/articles/vs-test-adapter/Adapter-Settings.html
 https://dotnet.myget.org/F/vstest/api/v3/index.json
 https://dotnet.myget.org/feed/vstest/package/nuget/Microsoft.TestPlatform.ObjectModel/15.0.0-preview-20160914-02
 https://dotnet.myget.org/feed/vstest/package/nuget/Microsoft.TestPlatform.ObjectModel/15.0.0-preview-20160923-03
@@ -21,8 +20,6 @@ https://dotnet.myget.org/feed/vstest/package/nuget/Microsoft.TestPlatform.Transl
 https://dotnet.myget.org/feed/vstest/package/nuget/Microsoft.TestPlatform.TranslationLayer/15.0.0-preview-20170106-08
 https://dotnet.myget.org/feed/vstest/package/nuget/Microsoft.TestPlatform.TranslationLayer/15.0.0-preview-20170123-02
 https://dotnet.myget.org/feed/vstest/package/nuget/Microsoft.TestPlatform.TranslationLayer/15.0.0-preview-20170125-04
-https://github.com/Microsoft/vstest/compare/RC.3...15.0-rtm
-https://github.com/Microsoft/vstest/compare/v15.3.0-preview-20170618-03...rel/15.3-rtm
 https://github.com/dotnet/cli/blob/rel/1.0.0/src/Microsoft.Extensions.Testing.Abstractions/Test.cs
 https://github.com/dotnet/cli/blob/rel/1.0.0/src/Microsoft.Extensions.Testing.Abstractions/TestResult.cs
 https://stackoverflow.com/a/49780224/3065397

@@ -2230,7 +2230,7 @@ A list of all changes since last release are available [here](https://github.com
 * Clean testhost before sending discoveryComplete/ExecutionCompltete.
 * Closing VS should also close vstest.console process.
 
-A list of all changes since last release are available [here](https://github.com/Microsoft/vstest/compare/v15.3.0-preview-20170618-03...rel/15.3-rtm).
+A list of all changes since last release are available [here](https://github.com/Microsoft/vstest/compare/v15.3.0-preview-20170618-03...v15.3.0).
 
 ### Drops
 
@@ -2356,7 +2356,7 @@ A list of all changes since last release are available [here](https://github.com
 * Allow relative source paths to vstest.console [#331](https://github.com/Microsoft/vstest/issues/331)
 * Stacktrace and error message should be in context of failed test [#285](https://github.com/Microsoft/vstest/issues/285)
 
-A list of all changes since last release are available [here](https://github.com/Microsoft/vstest/compare/RC.3...15.0-rtm).
+A list of all changes since last release are available [here](https://github.com/Microsoft/vstest/compare/v15.0.0-preview-20170106-08...v15.0.0).
 
 ### Drops
 

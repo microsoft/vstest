@@ -464,7 +464,7 @@ An adapter may provide a section in runsettings for users. See [mstest config][]
 and [nunit config][] for more details.
 
 [mstest config]: https://learn.microsoft.com/dotnet/core/testing/unit-testing-mstest-configure
-[nunit config]: https://docs.nunit.org/articles/vs-test-adapter/Adapter-Settings.html
+[nunit config]: https://docs.nunit.org/articles/vs-test-adapter/Tips-And-Tricks.html
 
 # Execution thread apartment state
 
